@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    .botao
+    {
+        width : 120px;
+        height : 30px;
+    }
+</style>
+<script>
+    window.onload = inicio;
+    let btn_enviar, texto, lista, campo, saida;
+    let simbol;
+
+    function inicio()
+    {
+        btn_enviar = document.getElementById('btnEnviar');
+        btn_enviar.addEventListener('click', executar);
+        saida = document.getElementById('saida');
+    }
+
+    function executar()
+    {
+        campo = document.getElementById('textArea');
+        texto = campo.value;
+
+        lista = texto.split("\n");
+        lista.forEach(selector);
+    }
+
+    function selector(text)
+    {
+        //saida.innerHTML += text.replace('.', '&#9744');             
+        if(text.startsWith("."))
+        {
+            saida.innerHTML += text.replace('.', '&#9744') + "<br>";          
+        }
+        else if(text.startsWith("*"))
+        {
+            saida.innerHTML += text.replace('*', '&#9745') + "<br>";          
+        }
+        else if(text.startsWith("-"))
+        {
+            saida.innerHTML += text.replace('-', '<del>') + "</del><br>";           
+        }
+        else if(text.startsWith("_")) 
+        {
+            saida.innerHTML += text.replace('_', '<em>') + "</em><br>";           
+        }
+    }
+</script>
+</head>
+<body>
+    <textarea class="texto", id="textArea", rows="6", cols="46"></textarea>
+    <br>
+    <button class="botao", id="btnEnviar">Enviar</button>
+    <div id="saida"></div>
+</body>
+</html>
